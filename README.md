@@ -25,8 +25,6 @@ npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually `http://localhost:5173`).
-
 ### Other scripts
 
 | Command           | Description                     |
@@ -54,6 +52,8 @@ cart/
 │   │   ├── Products/
 │   │   │   ├── index.tsx   # Product list + filters
 │   │   │   └── types.ts    # Product TypeScript types
+|   |   |   |__ components/
+|   |   |        |__FilterModal.tsx # Filter by category wise + sorting ascending and descending order by price
 │   │   └── ProductDetails/
 │   │       └── index.tsx   # Single product view
 │   ├── App.tsx             # Root layout (renders Navbar)
@@ -74,83 +74,7 @@ Routing is defined in `src/screens/Navbar/index.tsx`:
 | `/products`     | **Products**        | Grid of products with filter modal          |
 | `/products/:id` | **Product Details** | Single product by ID                        |
 
-The **Header** (`src/screens/Navbar/components/Header.tsx`) is shown on every page. It includes:
-
-- Logo linking to home
-- Nav links: Home, Products
-- Shopping cart icon with item count
-- Slide-out cart drawer (remove items, total, clear cart)
-
-## Cart
-
-Cart logic lives in `src/context/cartContext.tsx`:
-
-- `addToCart` — adds product or increments quantity
-- `removeFromCart` — removes a line item
-- `increaseQuantity` / `decreaseQuantity`
-- `clearCart`
-- `totalPrice` — sum of `price × quantity`
-- Cart is saved to **`localStorage`** under the key `cartItems`
-
-`CartProvider` wraps the app in `src/main.tsx`.
-
-## API
-
-Products are loaded from [Platzi Fake Store API](https://api.escuelajs.co/api/v1/products):
-
-- **List:** `GET https://api.escuelajs.co/api/v1/products`
-- **Detail:** `GET https://api.escuelajs.co/api/v1/products/:id`
-
-Each product includes `title`, `description`, `price`, `images`, and `category`.
-
-## Filtering products
-
-On the **Products** page (`/products`), use the **Filter** button (top right) to open a modal.
-
-### Filter options
-
-| Filter        | Behavior                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| **Category**  | Dropdown of unique category names from the loaded products. “All categories” shows every product. |
-| **Min price** | Only products with `price >= min`                                                                 |
-| **Max price** | Only products with `price <= max`                                                                 |
-
-### Actions
-
-- **Apply** — runs filters on the client and updates the grid; closes the modal
-- **Clear** — resets category and price inputs and shows all products again
-
-Filters combine with **AND** logic (category and min and max must all match when set). Filtering is done in memory on the fetched list (no extra API call).
-
-If no products match, an empty state is shown with a link to clear filters.
-
-### Implementation notes
-
-- `productsList` — full list from the API
-- `filteredList` — list shown in the grid after applying filters
-- Categories for the dropdown are derived with `useMemo` from product `category.name` values
-
-## Features by page
-
-### Home (`/`)
-
-- Hero with CTA to `/products`
-- Stats and feature cards (delivery, payment, quality)
-
-### Products (`/products`)
-
-- Loading state while fetching
-- Responsive product cards (image, category, title, description, price)
-- **Add To Cart** and **View Details**
-- Product filtering (see above)
-
-### Product details (`/products/:id`)
-
-- Fetches single product by route `id`
-- Loading, error, and not-found states
-- **Add To Cart**, **Buy Now** (UI only)
-- Back link to `/products`
-
-## License
-
-Private project — use as needed for learning or demos.
+## For installing and setting up the project in any local device
+  1. just clone the codebase through this command git clone "git@github.com:prabhattrivedi016/shoping-cart.git"
+  2. run command "npm install" for installing all the packages
+  3. run command "npm run dev"-- for running the project 
